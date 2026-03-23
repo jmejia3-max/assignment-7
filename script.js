@@ -1,11 +1,14 @@
 console.log("Hello World!");
 // 1. Create an array called favoriteFoods with at least 6 foods you love.
 
+const favoriteFoods = ["Pizza", "Sushi", "Pasta", "Falafel", "Burgers", "Ramen"];
+
+// 2. Loop through 1]the list and print: "One of my favorite foods is ______."
 
 
-// 2. Loop through the list and print: "One of my favorite foods is ______."
-
-
+for (let i = 0; i < favoriteFoods.length; i++) {
+    console.log(`One of my favorite foods is ${favoriteFoods[i]}.`);
+}
 
 
 
@@ -14,7 +17,13 @@ console.log("Hello World!");
 // "My #2 favorite food is Sushi"
 // ...etc.
 
-
+console.log("\nMy favorite foods ranked:");
+console.log(`My #1 favorite food is ${favoriteFoods[0]}`);
+console.log(`My #2 favorite food is ${favoriteFoods[4]}`);
+console.log(`My #3 favorite food is ${favoriteFoods[2]}`);
+console.log(`My #4 favorite food is ${favoriteFoods[1]}`);
+console.log(`My #5 favorite food is ${favoriteFoods[3]}`);
+console.log(`My #6 favorite food is ${favoriteFoods[5]}`);
 
 
 
@@ -23,11 +32,18 @@ console.log("Hello World!");
     // "I always recommend ____ to friends."
     // "Trust me — ____ is delicious."
 
-
+function printFoodRecommendation(foodName) {
+    console.log(`Have you ever tried ${foodName}?`);
+    console.log(`I always recommend ${foodName} to friends.`);
+    console.log(`Trust me — ${foodName} is delicious.`);
+}
 
 
 // 4b. Call the function at least 3 times
 
+printFoodRecommendation("Pizza");
+printFoodRecommendation("Sushi");
+printFoodRecommendation("Pasta");
 
 
 // Here's a list of 50 friends' favorite foods:
@@ -36,21 +52,45 @@ let friendFavorites = [
   ];
 
 // 5. Print out only foods that have an "a" in the name. For example, "Pizza" would not be included, but "Donuts" would be.
-
+for (let i = 0; i < friendFavorites.length; i++) {
+    if (friendFavorites[i].toLowerCase().includes("a")) {
+        console.log(friendFavorites[i]);
+    }
+}
 
 
 // 6. Store the result in an array called foodsWithA. Print out the array.
 
 
+let foodsWithA = [];
+for (let i = 0; i < friendFavorites.length; i++) {
+    if (friendFavorites[i].toLowerCase().includes("a")) {
+        foodsWithA.push(friendFavorites[i]);
+    }
+}
+console.log("Foods with an 'a' in the name:");
+console.log(foodsWithA);
+
 
 // 7. Create a new array longFoodNames for foods with names longer than 6 characters.
 
+const longFoodNames = [];
+for (let i = 0; i < friendFavorites.length; i++) {
+    if (friendFavorites[i].length > 6) {
+        longFoodNames.push(friendFavorites[i]);
+    }
+  }
 
 
 // 8. Create another array shortFoodNames for foods 6 characters or shorter.
 
 
-
+const shortFoodNames = [];
+for (let i = 0; i < friendFavorites.length; i++) {
+    if (friendFavorites[i].length <= 6) {
+        shortFoodNames.push(friendFavorites[i]);
+    }
+}
 // 9. Print both arrays and compare:
 // "There are more long-named foods." OR "There are more short-named foods."
 
